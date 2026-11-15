@@ -4,8 +4,8 @@ Generates the Word document (decimal-numbered sections) for the EPC retrofit pre
 Run AFTER all notebooks have been executed and model_comparison.csv exists.
 
 Two output modes, both built from the same underlying content:
-  full  -> report/25065219_report.docx        (quality-first, word count not constrained)
-  safe  -> report/25065219_report_safe.docx    (<=2100 words body, hard cap; title/abstract/
+  full  -> report/epc_retrofit_report.docx        (quality-first, word count not constrained)
+  safe  -> report/epc_retrofit_report_safe.docx    (<=2100 words body, hard cap; title/abstract/
                                                  references/footnotes excluded from the count per
                                                  standard academic convention. Extended methodology
                                                  justification and supporting detail that would
@@ -617,7 +617,7 @@ def build_report(mode="full", two_column=False, name_tag=""):
     safe = (mode == "safe")
     tag = name_tag if name_tag.startswith("_") or name_tag == "" else f"_{name_tag}"
     suffix = ('_safe' if safe else '') + tag + ('_2col' if two_column else '')
-    OUT_PATH = f"report/25065219_report{suffix}.docx"
+    OUT_PATH = f"report/epc_retrofit_report{suffix}.docx"
 
     doc = Document()
     set_compatibility_mode_full(doc)
@@ -676,7 +676,7 @@ def build_report(mode="full", two_column=False, name_tag=""):
     authors = doc.add_paragraph()
     authors.alignment = WD_ALIGN_PARAGRAPH.CENTER
     run = authors.add_run(
-        "Karen Homayounfar (25065219)\n"
+        "Karan Homayounfar\n"
         "MSc Data Science, UWE Bristol\n"
         "Machine Learning and Predictive Analytics\n"
         "Code: "
@@ -2052,8 +2052,8 @@ if __name__ == "__main__":
     #   python src/generate_report.py [full|safe|both|2col|human] [name_tag]
     # Examples:
     #   python src/generate_report.py human
-    #       -> report/25065219_report_safe_human.docx
-    #       -> report/25065219_report_safe_human_2col.docx
+    #       -> report/epc_retrofit_report_safe_human.docx
+    #       -> report/epc_retrofit_report_safe_human_2col.docx
     #   python src/generate_report.py safe human
     #   python src/generate_report.py 2col human
     arg = sys.argv[1] if len(sys.argv) > 1 else "both"
