@@ -140,6 +140,12 @@ random split.
 
 Worked through step by step in `05_Comparison_Evaluation.ipynb` and `src/impact_and_fairness.py`.
 
+## Review notes
+
+See `MODEL_CARD.md` (intended use, data, metrics, limits, fairness) and `CLOUD-REPORT-epc.md`
+(leakage and validation review). Helper checks live in `src/validation_checks.py`,
+`src/baselines.py` and `src/calibration.py`, tested in `tests/test_validation_checks.py`.
+
 ## How to run
 
 ```
