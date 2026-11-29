@@ -4,7 +4,7 @@ Predicting which UK residential properties have the most retrofit headroom, from
 Performance Certificate (EPC) data.
 
 MSc Data Science, UWE Bristol. Module: Machine Learning and Predictive Analytics.
-Author: Karan Homayounfar (25065219).
+Author: Karan Homayounfar.
 
 ## Problem
 
